@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Seas stock</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#ffffff"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Seven Seas"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="claude:search" content="A read-only stock overview for a boat, kayak and water-sports shop. Visitors browse categories, open a model to see its colours with photos, and search products, with the quantity in stock for each. White header with the company logo, navy and sea-blue colours. Also called a stock list, inventory overview or stock report.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f5f8,#0a131c);--card:light-dark(#fff,#132230);--ink:light-dark(#14212f,#e7eef4);--mute:light-dark(#5d6c79,#91a4b3);--line:light-dark(#dfe6ec,#223647);--navy:#18293f;--blue:#3d8fd1;--sky:light-dark(#e3f0fa,#16324a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow-x:clip;padding-bottom:40px}
+input,button{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 16px;background:var(--line);font-weight:600}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sub{color:var(--mute);font-size:13px}
+main{max-width:760px;margin:auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>
+[hidden]:not([hidden=until-found i]){display:none!important}.pdfb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:0 0 10px;border:0;border-radius:14px;background:#25a35a;color:#fff;font:600 16px/1.2 inherit;cursor:pointer}.pdfb svg{width:20px;height:20px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 0;font-size:16px;border-bottom:1px solid var(--line,#e3e8ee)}.opt input{width:22px;height:22px}
+#avimg{width:100%;border-radius:10px;margin-top:10px;-webkit-touch-callout:default;user-select:auto;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hint{background:#eaf6ee;color:#155c33;border-radius:12px;padding:10px 12px;font-size:15px;margin-top:10px}
+</style></head><body>
+<style>
+header{background:#fff;border-bottom:4px solid var(--blue);position:sticky;top:0;z-index:5}
+header .in{max-width:760px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{height:54px;width:auto;display:block}
+header .tag{font-size:13px;font-weight:700;color:var(--navy);background:#e3f0fa;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.upd{font-size:13px;color:var(--mute);margin:10px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+.kpis div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpis b{display:block;font-size:24px;line-height:1.1;font-weight:800}.kpis span{font-size:12.5px;color:var(--mute)}
+input[type=search]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:10px 16px}
+.crumb{display:flex;align-items:center;gap:8px;margin:14px 0 10px}
+.crumb button{background:var(--card);border:1px solid var(--line);border-radius:999px;white-space:nowrap;flex:none}
+.crumb h2{margin:0;font-size:22px;line-height:1.15}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:12px 16px;margin-bottom:8px}.tot b{font-size:28px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(min-width:620px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;font-weight:400}
+.cat .ph{height:120px;background:#fff;border-bottom:1px solid var(--line);display:grid;place-items:center;color:#9aa8b4}
+.cat .ph{overflow:hidden}.cat .ph img{display:block;width:100%;height:120px;object-fit:contain;padding:6px}
+.cat .ph svg,.th svg{width:34px;height:34px;opacity:.6}
+.cat .tx{padding:14px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.cat .n{font-weight:700;font-size:17px;line-height:1.2}.cat .q{font-size:26px;font-weight:800;line-height:1}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;margin-bottom:8px;width:100%;text-align:left;font-weight:400}
+.th{width:64px;height:64px;border-radius:10px;object-fit:contain;flex:none;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#9aa8b4}
+.item .n{font-weight:700;line-height:1.25;flex:1}
+.item .q{text-align:right;flex:none}.item .q b{display:block;font-size:24px;line-height:1;font-weight:800}.item .q span{font-size:11px;color:var(--mute)}
+.zero{color:var(--mute)}
+
+.sz{width:64px;height:64px;border-radius:14px;flex:none;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;line-height:1;box-shadow:0 2px 6px rgba(11,37,69,.18);background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 50%,#0b2545))}
+.sz b{font-size:19px;font-weight:800;letter-spacing:-.3px;position:relative;z-index:1}
+.sz i{font-style:normal;font-size:10px;font-weight:700;letter-spacing:1.4px;margin-top:3px;opacity:.92;position:relative;z-index:1}
+.sz svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:22px;opacity:.28}
+.sw{width:46px;height:46px;border-radius:50%;flex:none;border:2px solid var(--line);box-shadow:inset 0 0 0 2px #fff;margin:0 9px}
+.mhero{width:100%;max-height:280px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:16px;display:block;margin-bottom:10px;padding:8px}
+.empty{color:var(--mute);text-align:center;padding:24px}
+#sheet{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;justify-content:center;z-index:9}#sheet.on{display:flex}
+#panel{background:var(--bg);width:100%;max-width:620px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 28px}
+#panel img{width:100%;max-height:320px;object-fit:contain;background:#fff;border-radius:14px;display:block;margin-bottom:12px}
+#panel h3{margin:0;font-size:20px;line-height:1.2}
+.big{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:12px 0}.big b{font-size:40px;line-height:1}
+</style>
+<header><div class="in"><img src="logo.png" alt="Seven Seas Ships &amp; Boats Trading LLC"><span class="tag">Stock · view only</span></div></header>
+<main>
+<p class="upd" id="upd"></p>
+<div class="kpis" id="kpis"></div>
+<input id="q" type="search" placeholder="Search name, code, colour, model" aria-label="Search products" autocomplete="off">
+<div id="crumb"></div>
+<div id="list"><p class="empty">Loading stock…</p></div>
+</main>
+<div id="sheet"><div id="panel" role="dialog" aria-modal="true"></div></div>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s);
+let D;try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});D=await r.json()}catch{document.getElementById('list').innerHTML='<p class="empty">Could not load the stock list. Check your connection and reopen the page.</p>';return}
+if(!D||!Array.isArray(D.p)){document.getElementById('list').innerHTML='<p class="empty">The stock list is empty right now.</p>';return}
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORDER=['Kayaks','Boats','Paddle boards','Engines','Kayak motors','Life jackets','Floating stations','Accessories'],CC=['#e2582f','#2879c9','#d99a00','#0e8f9b','#1f9d6b','#d9447a','#5f6f7b','#7552d9'];
+const PH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 8"/></svg>';
+const P=D.p.map((p,i)=>({...p,id:i})),img=p=>p&&typeof p.i==='string'&&/^img\/[A-Za-z0-9_-]+\.(jpg|png|webp)$/.test(p.i)?p.i:'';
+const byName=(a,b)=>String(a.n).localeCompare(String(b.n)),sum=l=>l.reduce((t,p)=>t+Math.max(0,p.q),0);
+const thumb=p=>img(p)?`<img class="th" src="${img(p)}" alt="" loading="lazy">`:`<span class="th">${PH}</span>`;
+let drill={c:null,g:null};
+$('#upd').textContent='Stock as of '+D.at;
+$('#kpis').innerHTML=`<div><b>${sum(P)}</b><span>Units in stock</span></div><div><b>${P.filter(p=>p.q>0).length}</b><span>Products in stock</span></div><div><b>${P.length}</b><span>Products listed</span></div>`;
+const COL={'lake blue':'#3fa7d6','sky blue':'#7cc8f2','dark blue':'#16337a','dark grey':'#4a4f57','dark gray':'#4a4f57','light grey':'#c9cdd3','light gray':'#c9cdd3','light blue':'#8fd0ff','royal blue':'#2a4bd0','apple green':'#8cc63f','army green':'#4b5a2a','army gray':'#7d8070','army grey':'#7d8070','ocean blue':'#22b5e8','mango yellow':'#ffb000','lime yellow':'#d4e600','rose red':'#e0306a','black':'#1d1d1f','grey':'#8a9099','gray':'#8a9099','blue':'#1d5fd8','white':'#f6f6f6','green':'#2f9e44','yellow':'#ffd60a','orange':'#ff7a00','red':'#d92b2b','pink':'#ff6fb5','purple':'#8a4fd8','lime':'#b8e000','rose':'#e8467c','beige':'#d9c9a3','camo':'#6b6b3a'};
+const IGN=new Set(['flap','prop','propeller','tb','2026','hull','tube','pvc','aluminum','m','ft','x','meters','type','s','l','xl','xxl','xxxl','us','floor','heavy','duty','and','with','sea','deck','mm']);
+function swatchOf(label){const w=String(label).toLowerCase().replace(/\b\d[\d.x\/]*\s*(m|ft|meters)?\b/g,' ').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);if(!w.length)return '';
+ if(w.join(' ')==='multi color')return 'conic-gradient(#d92b2b 0 25%,#ffd60a 0 50%,#2f9e44 0 75%,#1d5fd8 0)';
+ const cs=[];for(let i=0;i<w.length;){const two=w[i]+' '+w[i+1];if(COL[two]){cs.push(COL[two]);i+=2}else if(COL[w[i]]){cs.push(COL[w[i]]);i++}else if(IGN.has(w[i]))i++;else return ''}
+ if(!cs.length)return '';if(cs.length===1)return cs[0];const s=100/cs.length;return 'conic-gradient('+cs.map((c,i)=>`${c} ${(i*s).toFixed(1)}% ${((i+1)*s).toFixed(1)}%`).join(',')+')'}
+const SZU=['ft','m','hp','ah','w','lbs','v'];
+function sizeOf(t){t=String(t);const d=t.match(/(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)\s*(m|meters?)\b/i);if(d)return[d[1]+'×'+d[2],'M'];for(const u of SZU){const m=t.match(new RegExp('(\\d+(?:\\.\\d+)?)\\s*'+u+'\\b','i'));if(m)return[m[1],u.toUpperCase()]}return null}
+const WAVE='<svg viewBox="0 0 64 22" preserveAspectRatio="none" aria-hidden="true"><path d="M0 9 Q8 3 16 9 T32 9 T48 9 T64 9 V22 H0Z" fill="#fff"/><path d="M0 15 Q8 10 16 15 T32 15 T48 15 T64 15 V22 H0Z" fill="#fff"/></svg>';
+const szH=(s,c)=>`<span class="sz" style="--c:${c}" aria-hidden="true"><b${s[0].length>6?' style="font-size:12px"':s[0].length>4?' style="font-size:15px"':''}>${esc(s[0])}</b><i>${esc(s[1])}</i>${WAVE}</span>`;
+const row=(p,strip,hero)=>{let n=p.n;if(strip&&n.toLowerCase().startsWith(strip.toLowerCase())&&n.length>strip.length+2)n=n.slice(strip.length).replace(/^[\s\-–:]+/,'');
+ const sw=strip&&swatchOf(n),sz=sizeOf(n),cc=CC[ORDER.indexOf(p.c)]||'#5f6f7b',ic=sw?`<span class="sw" style="background:${sw}"></span>`:strip?(sz?szH(sz,cc):img(p)?thumb(p):hero?`<img class="th" src="${hero}" alt="" loading="lazy">`:thumb(p)):(img(p)?thumb(p):sz?szH(sz,cc):thumb(p));return `<button class="item" data-i="${p.id}">${ic}<span class="n">${esc(n)}</span><span class="q"><b class="${p.q>0?'':'zero'}">${p.q}</b><span>in stock</span></span></button>`};
+const isV=(g,l)=>l.length===1||l.every(p=>p.n.toLowerCase().startsWith(g.toLowerCase().replace(/s$/,''))||p.s);
+const card=(attr,name,l,pic,uc=drill.c,np=false)=>{const pi=np?null:l.find(img);return `<button class="cat" ${attr}>${pic?`<span class="ph">${pi?`<img src="${img(pi)}" alt="" loading="lazy">`:PH}</span>`:''}<span class="tx"><span><span class="n">${esc(name)}</span><br><span class="sub">${l.length} ${pic&&uc==='Kayaks'?'colour':uc==='Engines'?'option':'item'}${l.length===1?'':'s'}</span></span><span class="q">${sum(l)}</span></span></button>`};
+function render(){const s=$('#q').value.trim().toLowerCase();
+ if(s){const w=s.split(/\s+/),l=P.filter(p=>w.every(x=>[p.n,p.k,p.c,p.g].join(' ').toLowerCase().includes(x))).sort(byName);
+  const gm=new Map(),loose=[];for(const p of l){if(!p.g){loose.push(p);continue}const k=p.c+'\u0001'+p.g;if(!gm.has(k))gm.set(k,[]);gm.get(k).push(p)}
+  const o=c=>(ORDER.indexOf(c)+99)%99,gc=[...gm].sort((x,y)=>o(x[1][0].c)-o(y[1][0].c)||x[0].localeCompare(y[0])).slice(0,60),n=gm.size+loose.length;
+  $('#crumb').innerHTML=`<div class="crumb"><h2>${n} result${n===1?'':'s'}</h2></div>`;
+  $('#list').innerHTML=((gc.length?`<div class="cats">${gc.map(([k,v])=>{const [c,g]=k.split('\u0001');return card(`data-sc="${esc(c)}" data-sg="${esc(g)}"`,g,v,1,c)}).join('')}</div>`:'')+loose.slice(0,60).map(p=>row(p)).join(''))||'<p class="empty">Nothing matches.</p>';return}
+ const cats=[...new Set([...ORDER,...P.map(p=>p.c)])].filter(c=>P.some(p=>p.c===c));
+ if(!drill.c){$('#crumb').innerHTML='';$('#list').innerHTML=`<div class="cats">${cats.map(c=>card(`data-c="${esc(c)}"`,c,P.filter(p=>p.c===c))).join('')}</div>`;return}
+ const inC=P.filter(p=>p.c===drill.c);
+ if(drill.g==null){$('#crumb').innerHTML=`<div class="crumb"><button data-b="r">‹ All</button><h2>${esc(drill.c)}</h2></div>`;
+  const gs=[...new Set(inC.map(p=>p.g).filter(Boolean))].sort();
+  $('#list').innerHTML=`<div class="tot"><span>${esc(drill.c)} in stock</span><b>${sum(inC)}</b></div>`+(gs.length?`<div class="cats">${gs.map(g=>{const v=inC.filter(p=>p.g===g);return card(`data-g="${esc(g)}"`,g,v,1,drill.c,!isV(g,v))}).join('')}</div>`:'')+inC.filter(p=>!p.g).sort(byName).map(p=>row(p)).join('');return}
+ const bySz=(a,b)=>{const x=sizeOf(a.n.slice(drill.g.length)),y=sizeOf(b.n.slice(drill.g.length));return x&&y&&x[1]===y[1]&&parseFloat(x[0])!==parseFloat(y[0])?parseFloat(x[0])-parseFloat(y[0]):byName(a,b)};const l=inC.filter(p=>p.g===drill.g).sort(bySz);
+ const num=t=>parseFloat(String(t).match(/\d+(\.\d+)?/)?.[0]||'999');
+ if(drill.s==null&&l.some(p=>p.s)){const ss=[...new Set(l.map(p=>p.s).filter(Boolean))].sort((a,b)=>num(a)-num(b)||a.localeCompare(b));
+  $('#crumb').innerHTML=`<div class="crumb"><button data-b="c">‹ ${esc(drill.c)}</button><h2>${esc(drill.g)}</h2></div>`;
+  $('#list').innerHTML=`<div class="tot"><span>${esc(drill.g)} in stock · ${ss.length} sizes</span><b>${sum(l)}</b></div><button class="pdfb" data-av><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>Send availability picture</button><div class="cats">${ss.map(x=>card(`data-s="${esc(x)}"`,x,l.filter(p=>p.s===x),1,'Kayaks')).join('')}</div>`+l.filter(p=>!p.s).map(p=>row(p,drill.g)).join('');AVC={title:drill.g,items:l,hero:l.find(img),strip:null,bySub:true};return}
+ if(drill.s!=null){const ls=l.filter(p=>p.s===drill.s),hs=ls.find(img)||l.find(img);
+  $('#crumb').innerHTML=`<div class="crumb"><button data-b="g">‹ ${esc(drill.g)}</button><h2>${esc(drill.s)}</h2></div>`;
+  $('#list').innerHTML=(hs?`<img class="mhero" src="${img(hs)}" alt="">`:'')+`<div class="tot"><span>${esc(drill.s)} in stock · ${ls.length} colour${ls.length===1?'':'s'}</span><b>${sum(ls)}</b></div><button class="pdfb" data-av><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>Send availability picture</button>`+ls.map(p=>row(p,p.sp||drill.g,hs&&img(hs))).join('');AVC={title:drill.g+' '+drill.s,items:ls,hero:hs,strip:null};return}
+ $('#crumb').innerHTML=`<div class="crumb"><button data-b="c">‹ ${esc(drill.c)}</button><h2>${esc(drill.g)}</h2></div>`;
+ const pre=drill.g.toLowerCase().replace(/s$/,''),isVar=l.every(p=>p.n.toLowerCase().startsWith(pre)),hp=(isVar||l.length===1)?l.find(img):null;$('#list').innerHTML=(hp?`<img class="mhero" src="${img(hp)}" alt="">`:'')+`<div class="tot"><span>${esc(drill.g)} in stock · ${l.length} ${drill.c==='Kayaks'?'colour':drill.c==='Engines'?'option':'item'}${l.length===1?'':'s'}</span><b>${sum(l)}</b></div><button class="pdfb" data-av><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>Send availability picture</button>`+l.map(p=>row(p,p.sp||drill.g,hp&&img(hp))).join('');AVC={title:drill.g,items:l,hero:hp,strip:drill.g}}
+
+let AVC=null;
+function colsOf(label){const w=String(label).toLowerCase().replace(/\b\d[\d.x\/]*\s*(m|ft|meters)?\b/g,' ').replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean);if(!w.length)return null;
+ if(w.join(' ')==='multi color')return['#d92b2b','#ffd60a','#2f9e44','#1d5fd8'];const cs=[];for(let i=0;i<w.length;){const two=w[i]+' '+w[i+1];if(COL[two]){cs.push(COL[two]);i+=2}else if(COL[w[i]]){cs.push(COL[w[i]]);i++}else if(IGN.has(w[i]))i++;else return null}return cs.length?cs:null}
+function labelOf(p,strip){let n=String(p.n||'');const st=p.sp||strip;if(st&&n.toLowerCase().startsWith(st.toLowerCase())&&n.length>st.length+2)n=n.slice(st.length).replace(/^[\s\-–:]+/,'');return n}
+function avSheet(){if(!AVC)return;$('#panel').innerHTML=`<h3>Send availability picture</h3><p class="sub">${esc(AVC.title)} · a picture with the photo and what is available, for a customer.</p>
+ <label class="opt"><input type="checkbox" id="pq"> Show how many pieces are in stock</label>
+ <label class="opt"><input type="checkbox" id="pa"> Only list what is available</label>
+ <button id="pgo" class="pdfb" style="margin-top:14px">Create picture</button><p class="sub" id="pst"></p><div id="pout"></div><button id="x" style="width:100%;margin-top:10px">Close</button>`;
+ $('#sheet').classList.add('on');$('#x').onclick=close;$('#pgo').onclick=()=>makeAv($('#pq').checked,$('#pa').checked)}
+async function makeAv(showQ,onlyAv){const st=$('#pst'),btn=$('#pgo');btn.disabled=true;st.textContent='Preparing the picture…';
+ try{const W=1080,M=60,NAVY='#0b2545',GREEN='#1f9d55',GREY='#8a9099',F='-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  const rows=AVC.items.map(p=>({p,label:AVC.bySub?((p.s?p.s+' · ':'')+labelOf(p,p.sp||drill.g)):labelOf(p,AVC.strip),q:+p.q||0}));
+  rows.sort((a,b)=>(a.p.s||'').localeCompare(b.p.s||'',undefined,{numeric:true})||a.label.localeCompare(b.label,undefined,{numeric:true}));
+  const list=onlyAv?rows.filter(r=>r.q>0):rows,avail=rows.filter(r=>r.q>0).length;
+  const ld=async u=>{try{const r=await fetch(u);if(!r.ok)return null;return await createImageBitmap(await r.blob())}catch(e){return null}};
+  const logo=await ld('logo.png'),hero=AVC.hero&&img(AVC.hero)?await ld(img(AVC.hero)):null;
+  const c=document.createElement('canvas'),x=c.getContext('2d');
+  const wrap=(t,font,maxW)=>{x.font=font;const out=[];let line='';for(const w of String(t).split(' ')){const tr=line?line+' '+w:w;if(x.measureText(tr).width>maxW&&line){out.push(line);line=w}else line=tr}if(line)out.push(line);return out};
+  const tFont=`800 58px ${F}`,titleL=wrap(AVC.title,tFont,W-2*M),hH=hero?Math.min(560,(W-2*M)*hero.height/hero.width):0,RH=96;
+  const H=170+titleL.length*68+60+(hero?hH+40:0)+70+Math.max(1,list.length)*RH+130;c.width=W;c.height=H;x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  if(logo){const lh=100;x.drawImage(logo,M,30,lh*logo.width/logo.height,lh)}else{x.fillStyle=NAVY;x.font=`700 30px ${F}`;x.fillText('Seven Seas Ships',M,78);x.fillText('& Boats Trading LLC',M,116)}
+  const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  x.textAlign='right';x.fillStyle=GREY;x.font=`500 26px ${F}`;x.fillText('Availability as of '+today,W-M,78);x.fillText('sevenseastrading.ae',W-M,114);x.textAlign='left';
+  x.fillStyle='#2b7fd0';x.fillRect(M,150,W-2*M,5);
+  let y=230;x.fillStyle=NAVY;x.font=tFont;for(const l of titleL){x.fillText(l,M,y);y+=68}
+  x.font=`500 32px ${F}`;x.fillStyle=avail?GREEN:'#b4491f';x.fillText(avail?`${avail} of ${rows.length} option${rows.length===1?'':'s'} available now`:'Out of stock now · ask us about the next arrival',M,y);y+=40;
+  if(hero){let w=W-2*M,h=w*hero.height/hero.width;if(h>hH){h=hH;w=h*hero.width/hero.height}x.drawImage(hero,(W-w)/2,y+10,w,h);y+=hH+40}
+  x.fillStyle='#eef3f8';x.fillRect(M,y,W-2*M,60);x.fillStyle=NAVY;x.font=`700 26px ${F}`;x.fillText('Option',M+100,y+40);x.textAlign='right';x.fillText(showQ?'In stock':'Availability',W-M-20,y+40);x.textAlign='left';y+=70;
+  for(const r of list){const cy=y+RH/2,cs=colsOf(r.label.replace(/^.*· /,''));
+   if(cs){const n=cs.length;cs.forEach((col,i)=>{x.beginPath();x.moveTo(M+44,cy);x.arc(M+44,cy,30,-Math.PI/2+i*2*Math.PI/n,-Math.PI/2+(i+1)*2*Math.PI/n);x.closePath();x.fillStyle=col;x.fill()});x.beginPath();x.arc(M+44,cy,30,0,2*Math.PI);x.lineWidth=3;x.strokeStyle='#d0d6dc';x.stroke()}
+   else{const sz=sizeOf(r.label);if(sz){x.fillStyle='#2b7fd0';x.beginPath();x.roundRect?x.roundRect(M+6,cy-32,76,64,12):x.rect(M+6,cy-32,76,64);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=`800 ${sz[0].length>5?17:sz[0].length>4?21:26}px ${F}`;x.fillText(sz[0],M+44,cy+4);x.font=`700 15px ${F}`;x.fillText(sz[1],M+44,cy+24);x.textAlign='left'}}
+   const ok=r.q>0,right=showQ?(ok?String(r.q):'Out of stock'):(ok?'Available':'Out of stock');x.font=`700 30px ${F}`;const rw=x.measureText(right).width;
+   const lab=wrap(r.label,`500 32px ${F}`,W-2*M-100-rw-40);x.fillStyle='#1d2733';x.font=`500 32px ${F}`;x.fillText(lab.length>1?lab[0]+'…':lab[0],M+100,cy+11);
+   x.textAlign='right';x.font=`700 30px ${F}`;x.fillStyle=ok?GREEN:GREY;x.fillText(right,W-M-20,cy+11);x.textAlign='left';x.fillStyle='#e3e8ee';x.fillRect(M,y+RH-2,W-2*M,2);y+=RH}
+  if(!list.length){x.fillStyle=GREY;x.font=`500 30px ${F}`;x.fillText('Nothing available right now.',M+100,y+56)}
+  x.fillStyle=NAVY;x.fillRect(0,H-90,W,90);x.fillStyle='#fff';x.textAlign='center';x.font=`500 25px ${F}`;x.fillText('Seven Seas Ships & Boats Trading LLC · Showroom, Dubai Maritime City, Dubai',W/2,H-38);x.textAlign='left';
+  const url=c.toDataURL('image/jpeg',.9);st.textContent='';
+  $('#pout').innerHTML=`<div class="hint">Press and hold the picture, then tap <b>Share</b> (WhatsApp) or <b>Save to Photos</b>.</div><img id="avimg" alt="Availability picture" src="${url}">`;
+ }catch(e){st.textContent="Couldn't make the picture. Please try again."}
+ btn.disabled=false}
+function show(i){const p=P[i];$('#panel').innerHTML=`${img(p)?`<img src="${img(p)}" alt="">`:''}<h3>${esc(p.n)}</h3><div class="sub">${esc(p.c)}${p.g?' › '+esc(p.g):''}</div><div class="big"><span>In stock</span><b class="${p.q>0?'':'zero'}">${p.q}</b></div><button id="x" style="width:100%">Close</button>`;$('#sheet').classList.add('on');$('#x').onclick=close;$('#x').focus()}
+function close(){$('#sheet').classList.remove('on')}
+$('#sheet').onclick=e=>{if(e.target.id==='sheet')close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#list').onclick=e=>{if(e.target.closest('[data-av]'))return avSheet();const c=e.target.closest('[data-c]'),g=e.target.closest('[data-g]'),it=e.target.closest('[data-i]'),sx=e.target.closest('[data-s]'),sg=e.target.closest('[data-sg]');
+ if(sx){drill.s=sx.dataset.s;render();scrollTo(0,0)}else if(sg){drill={c:sg.dataset.sc,g:sg.dataset.sg};$('#q').value='';render();scrollTo(0,0)}else if(c){drill={c:c.dataset.c,g:null};render();scrollTo(0,0)}else if(g){drill.g=g.dataset.g;drill.s=null;render();scrollTo(0,0)}else if(it)show(+it.dataset.i)};
+$('#crumb').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='r')drill={c:null,g:null};else if(b.dataset.b==='g')drill.s=null;else{drill.g=null;drill.s=null}render();scrollTo(0,0)};
+$('#q').oninput=render;render();
+const kp=()=>{$('#upd').textContent='Stock as of '+D.at;$('#kpis').innerHTML=`<div><b>${sum(P)}</b><span>Units in stock</span></div><div><b>${P.filter(p=>p.q>0).length}</b><span>Products in stock</span></div><div><b>${P.length}</b><span>Products listed</span></div>`};
+async function poll(){if(document.hidden)return;try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const N=await r.json();if(!N||!Array.isArray(N.p)||N.at===D.at)return;D=N;P.length=0;N.p.forEach((p,i)=>P.push({...p,id:i}));kp();if(!$('#sheet').classList.contains('on')){const y=scrollY;render();scrollTo(0,y)}}catch(e){}}
+setInterval(poll,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+})();
+</script>
+</body></html>
